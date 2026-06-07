@@ -172,6 +172,6 @@ int main()
     test_graph_integrity();
     test_csv_edge_cases();
     test_error_handling();
-    std::cout << "\nDone. All Day 1 tests passed.\n";
+    std::cout << "\nDone. All Phase 1 tests passed.\n";
     return 0;
 }
