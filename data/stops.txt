@@ -1,0 +1,9 @@
+stop_id,stop_name,stop_lat,stop_lon
+S1,Central Station,51.5074,-0.1278
+S2,North Gate,51.5200,-0.1200
+S3,East Park,51.5150,-0.1100
+S4,South Quay,51.4950,-0.1300
+S5,West End,51.5080,-0.1450
+S6,Harbour,51.4900,-0.1000
+S7,Airport,51.4770,-0.0450
+S8,University,51.5230,-0.1320

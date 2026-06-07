@@ -1,0 +1,4 @@
+route_id,route_short_name,route_long_name,route_type
+R1,1,City Circle,3
+R2,2,Airport Express,3
+R3,3,Harbour Line,3
