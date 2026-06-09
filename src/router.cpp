@@ -253,9 +253,10 @@ std::string serialize_result_json(const QueryResult& result)
 
         std::snprintf(buf, sizeof(buf),
             "{\"stop_id\":\"%s\",\"stop_name\":\"%s\","
-            "\"lat\":%.6f,\"lon\":%.6f,\"arrival_sec\":%d}",
+            "\"lat\":%.6f,\"lon\":%.6f,\"arrival_sec\":%d,\"node_idx\":%d}",
             s.stop_id.c_str(), name.c_str(),
-            s.lat, s.lon, static_cast<int>(s.arrival_sec));
+            s.lat, s.lon, static_cast<int>(s.arrival_sec),
+            static_cast<int>(s.node_index));
         out += buf;
     }
 
