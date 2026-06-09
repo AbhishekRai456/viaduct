@@ -2,3 +2,5 @@
 !README.md
 *.txt
 build/
+api/node_modules
+router
