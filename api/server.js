@@ -7,7 +7,7 @@ const EngineBridge = require('./engine_bridge');
 
 const PORT        = process.env.PORT        || 3001;
 const BINARY_PATH = process.env.BINARY_PATH || path.resolve(__dirname, '..', 'router');
-const GTFS_DIR    = process.env.GTFS_DIR    || path.resolve(__dirname, '..', 'data');
+const GTFS_DIR    = process.env.GTFS_DIR    || path.resolve(__dirname, '..', 'data', 'uk');
 
 const bridge = new EngineBridge(BINARY_PATH, GTFS_DIR);
 

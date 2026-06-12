@@ -71,9 +71,9 @@ const STATE = {
   ERROR:       'error',
 }
 
-// Default to London area (synthetic GTFS data)
-const DEFAULT_CENTER = [51.5074, -0.1278]
-const DEFAULT_ZOOM   = 12
+// Centered in the UK
+const DEFAULT_CENTER = [52.4862, -1.8904];
+const DEFAULT_ZOOM   = 7;
 
 export default function App() {
   const [appState, setAppState] = useState(STATE.IDLE)
@@ -150,7 +150,7 @@ export default function App() {
         from.lat, from.lng,
         to.lat,   to.lng,
         departSec,
-        currentBlocked,
+        currentBlocked.map(b => b.nodeIdx),
         )
 
         if (result.found) {
@@ -169,15 +169,15 @@ export default function App() {
   // Block/unblock a stop
   // Using array position as a proxy for the C++ node index here.
   // In a real feed, expose stop_index directly from the C++ serializer.
-  const toggleBlock = useCallback((stopIndex) => {
+  const toggleBlock = useCallback((stop) => {
     setBlocked(prev => {
-        const next = prev.includes(stopIndex)
-        ? prev.filter(i => i !== stopIndex)
-        : [...prev, stopIndex]
-        blockedRef.current = next
-        return next
+      const next = prev.find(b => b.nodeIdx === stop.node_idx)
+        ? prev.filter(b => b.nodeIdx !== stop.node_idx)
+        : [...prev, { nodeIdx: stop.node_idx, name: stop.stop_name }]
+      blockedRef.current = next
+      return next
     })
-    }, [])
+  }, [])
 
   // Re-run query when clicking recalculate
   const recalculate = useCallback(() => {
@@ -362,8 +362,8 @@ export default function App() {
                 {routeResult.route.map((stop, idx) => (
                   <li
                     key={stop.stop_id}
-                    className={`stop-item ${blocked.includes(stop.node_idx) ? 'blocked' : ''}`}
-                    onClick={() => toggleBlock(stop.node_idx)}
+                    className={`stop-item ${blocked.find(b => b.nodeIdx === stop.node_idx) ? 'blocked' : ''}`}
+                    onClick={() => toggleBlock(stop)}
                     title="Click to toggle block"
                   >
                     <span className="stop-index">{idx}</span>
@@ -383,15 +383,12 @@ export default function App() {
             <div className="sidebar-section">
               <h2>Blocked stops</h2>
               <div className="blocked-tag-list">
-                {blocked.map(nodeIdx => {
-                    const stop = routeResult?.route.find(s => s.node_idx === nodeIdx)
-                    return (
-                        <span key={nodeIdx} className="blocked-tag">
-                        {stop ? stop.stop_name : `Node ${nodeIdx}`}
-                        <button onClick={() => toggleBlock(nodeIdx)}>×</button>
-                        </span>
-                    )
-                })}
+                {blocked.map(b => (
+                  <span key={b.nodeIdx} className="blocked-tag">
+                    {b.name}
+                    <button onClick={() => toggleBlock({node_idx: b.nodeIdx, stop_name: b.name})}>×</button>
+                  </span>
+                ))}
               </div>
               <button
                 className="btn btn-danger"
